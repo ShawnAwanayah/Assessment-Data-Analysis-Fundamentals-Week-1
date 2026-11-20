@@ -15,7 +15,7 @@ with order_prices as (
     on p.product_id = od.product_id
     group by od.order_id, od.discount
 )
-select order_id, round(expected_price) as expected_price, round(actual_price,2) as actual_price, round(expected_price - actual_price) as price_difference
+select order_id, round(expected_price) as expected_price, round(actual_price) as actual_price, round(expected_price - actual_price) as price_difference
 from order_prices
 order by price_difference desc
 limit 5;
