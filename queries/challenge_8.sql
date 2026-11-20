@@ -8,3 +8,11 @@
 
 -- When calculating the order price, ignore any discounts and use the warehouse-standard price for the products only
 
+select od.order_id, round(sum(p.unit_price * od.quantity)) as total_price
+from order_details od
+join products p
+on p.product_id = od.product_id
+group by od.order_id
+having round(sum(p.unit_price * od.quantity)) > (select max(unit_price) from products)
+order by od.order_id desc
+limit 10;
