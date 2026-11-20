@@ -6,3 +6,15 @@
 
 -- Vowels are not case-sensitive
 
+create or replace function count_vowels (text)
+returns int
+immutable 
+as $$
+    select count(*) as count_of_multiple_orders
+from (
+    select count()
+    from order_details
+    group by order_id
+    having count(product_id) >= 2
+) as mult_orders;
+
