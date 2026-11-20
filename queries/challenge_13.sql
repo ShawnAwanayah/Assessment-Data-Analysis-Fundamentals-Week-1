@@ -10,4 +10,4 @@
 
 -- Territory lists should be lists, not concatenated strings
 
-select e.first_name || ' ' || e.last_name as employee
+select e.first_name || ' ' || e.last_name as employee, 
