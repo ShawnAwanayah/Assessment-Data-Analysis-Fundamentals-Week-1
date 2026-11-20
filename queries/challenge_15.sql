@@ -6,15 +6,14 @@
 
 -- Vowels are not case-sensitive
 
-create or replace function count_vowels (text)
+create or replace function count_vowels (string str)
 returns int
 immutable 
 as $$
-    select count(*) as count_of_multiple_orders
-from (
-    select count()
-    from order_details
-    group by order_id
-    having count(product_id) >= 2
-) as mult_orders;
+    count = 0
+    for letter in string:
+        if letter.lower() in ['a','e','i','o','u','y']:
+            count += 1
+    return count
+$$ language plypythonu;
 
